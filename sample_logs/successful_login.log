@@ -1,0 +1,4 @@
+Dec  3 10:22:05 lab-vm sshd[4301]: Accepted password for testuser from 192.0.2.15 port 55100 ssh2
+Dec  3 10:22:18 lab-vm sshd[4304]: Accepted publickey for opsadmin from 198.51.100.20 port 55101 ssh2: ED25519 SHA256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+Dec  3 10:22:45 lab-vm sshd[4307]: Accepted publickey for deploy from 203.0.113.5 port 55102 ssh2: RSA SHA256:BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+Dec  3 10:23:10 lab-vm sshd[4310]: Accepted password for labuser from 192.0.2.16 port 55103 ssh2

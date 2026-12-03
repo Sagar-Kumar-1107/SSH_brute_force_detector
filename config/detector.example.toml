@@ -1,0 +1,25 @@
+# Example configuration for the SSH Brute-Force Detection System.
+# Copy to config/detector.toml for local use (detector.toml is gitignored).
+
+[source]
+# Supported modes: "file" or "journald"
+mode = "file"
+log_path = "sample_logs/failed_password.log"
+journal_unit = "ssh"
+
+[detector]
+# Alert when a source IP reaches max_failures within window_seconds
+max_failures = 5
+window_seconds = 60
+cooldown_seconds = 300
+allowlist = ["127.0.0.1", "::1"]
+
+[database]
+path = "data/ssh_detector.db"
+
+[dashboard]
+host = "127.0.0.1"
+port = 5000
+
+[logging]
+level = "INFO"

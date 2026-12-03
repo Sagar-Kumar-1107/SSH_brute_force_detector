@@ -1,0 +1,7 @@
+Dec  3 10:20:01 lab-vm sshd[4201]: Invalid user oracle from 192.0.2.50 port 49152
+Dec  3 10:20:04 lab-vm sshd[4201]: Failed password for invalid user oracle from 192.0.2.50 port 49152 ssh2
+Dec  3 10:20:11 lab-vm sshd[4204]: Invalid user postgres from 192.0.2.50 port 49153
+Dec  3 10:20:13 lab-vm sshd[4204]: Failed password for invalid user postgres from 192.0.2.50 port 49153 ssh2
+Dec  3 10:20:20 lab-vm sshd[4207]: Invalid user guest from 198.51.100.77 port 38810
+Dec  3 10:20:22 lab-vm sshd[4207]: Connection closed by invalid user guest 198.51.100.77 port 38810 [preauth]
+Dec  3 10:20:30 lab-vm sshd[4210]: Invalid user backup from 203.0.113.99 port 60120

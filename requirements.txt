@@ -1,0 +1,5 @@
+# Testing
+pytest>=8.0.0
+
+# Web dashboard (Phase 8)
+flask>=3.0.0

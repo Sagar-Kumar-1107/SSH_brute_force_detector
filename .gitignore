@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# C++ build artifacts
+cpp_engine/build/
+*.o
+*.obj
+*.out
+
+# SQLite databases & runtime data
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+data/*.log
+*.db-journal
+
+# Logs & sensitive local files (never commit real server logs)
+*.log
+!sample_logs/*.log
+.env
+config/detector.toml
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store

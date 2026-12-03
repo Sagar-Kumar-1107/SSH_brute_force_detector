@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSH Brute-Force Detector Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>SSH Brute-Force Detector</h1>
+        <p class="subtitle">Read-only local telemetry &bull; DB: <code>{{ db_path }}</code></p>
+      </div>
+      <span class="badge badge-ok">127.0.0.1 Local</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cards">
+      <article class="card">
+        <span class="card-label">Total Events</span>
+        <strong class="card-value">{{ summary.total_events }}</strong>
+      </article>
+      <article class="card card-alert">
+        <span class="card-label">Open Alerts</span>
+        <strong class="card-value">{{ summary.open_alerts }}</strong>
+      </article>
+      <article class="card">
+        <span class="card-label">Total Alerts</span>
+        <strong class="card-value">{{ summary.total_alerts }}</strong>
+      </article>
+      <article class="card">
+        <span class="card-label">Unique Source IPs</span>
+        <strong class="card-value">{{ summary.unique_ips }}</strong>
+      </article>
+    </section>
+
+    <section class="grid-two">
+      <div class="panel">
+        <h2>Recent Alerts</h2>
+        {% if alerts %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Source IP</th>
+                <th>Severity</th>
+                <th>Failures</th>
+                <th>Window</th>
+                <th>Last Seen</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for alert in alerts %}
+              <tr>
+                <td><code>{{ alert.source_ip }}</code></td>
+                <td><span class="badge badge-{{ alert.severity }}">{{ alert.severity }}</span></td>
+                <td>{{ alert.failure_count }}</td>
+                <td>{{ alert.window_seconds }}s</td>
+                <td>{{ alert.last_seen }}</td>
+                <td>{{ alert.status }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p class="empty">No alerts recorded yet.</p>
+        {% endif %}
+      </div>
+
+      <div class="panel">
+        <h2>Top Offending Source IPs</h2>
+        {% if top_ips %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Source IP</th>
+                <th>Qualifying Failures</th>
+                <th>Last Seen</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in top_ips %}
+              <tr>
+                <td>
+                  <a href="{{ url_for('index', source_ip=row.source_ip) }}">
+                    <code>{{ row.source_ip }}</code>
+                  </a>
+                </td>
+                <td>{{ row.failure_count }}</td>
+                <td>{{ row.last_seen }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p class="empty">No failed authentication attempts recorded yet.</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Recent Events</h2>
+        <form method="get" action="{{ url_for('index') }}" class="filter-form">
+          <label>
+            Event Type
+            <select name="event_type">
+              <option value="">All types</option>
+              {% for et in event_types %}
+              <option value="{{ et }}" {% if selected_event_type == et %}selected{% endif %}>{{ et }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label>
+            Source IP
+            <input type="text" name="source_ip" value="{{ selected_source_ip }}" placeholder="e.g. 192.0.2.25">
+          </label>
+          <button type="submit">Filter</button>
+          <a class="reset-link" href="{{ url_for('index') }}">Reset</a>
+        </form>
+      </div>
+
+      {% if events %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Event Type</th>
+              <th>Source IP</th>
+              <th>Username</th>
+              <th>Raw Message</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for ev in events %}
+            <tr>
+              <td>{{ ev.event_time }}</td>
+              <td><code>{{ ev.event_type }}</code></td>
+              <td><code>{{ ev.source_ip or "-" }}</code></td>
+              <td>{{ ev.username or "-" }}</td>
+              <td class="raw-msg">{{ ev.raw_message }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="empty">No events match the current filter.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

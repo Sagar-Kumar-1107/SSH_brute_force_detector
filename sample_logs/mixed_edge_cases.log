@@ -1,0 +1,10 @@
+Dec  3 10:25:00 lab-vm sshd[4400]: Server listening on 0.0.0.0 port 22.
+Dec  3 10:25:02 lab-vm sshd[4401]: Failed password for testuser from 2001:db8:85a3::8a2e:370:7334 port 56001 ssh2
+Dec  3 10:25:05 lab-vm sshd[4402]: Invalid user scanner from 2001:db8:1::10 port 56002
+Dec  3 10:25:08 lab-vm sshd[4403]: Failed password for
+Dec  3 10:25:10 lab-vm sshd[4404]: Received disconnect from unknown: 11: disconnected by user
+Dec  3 10:25:25 lab-vm sshd[4405]: Failed password for alice from 192.0.2.88 port 57001 ssh2
+Dec  3 10:25:20 lab-vm sshd[4406]: Failed password for alice from 192.0.2.88 port 57000 ssh2
+Dec  3 10:25:25 lab-vm sshd[4407]: Failed password for alice from 192.0.2.88 port 57002 ssh2
+Dec  3 10:25:35 lab-vm sshd[4408]: Accepted password for alice from 192.0.2.88 port 57003 ssh2
+Dec  3 10:25:40 lab-vm systemd-logind[512]: New session 14 of user alice.
